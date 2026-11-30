@@ -4250,7 +4250,7 @@ dependencies = [
 [[package]]
 name = "veoveo-hub-sdk"
 version = "0.1.0"
-source = "git+https://github.com/VeoveoAI/veoveo-hub-sdk?rev=109da8467bfaf79fea9094bbb57e191fe43e9737#109da8467bfaf79fea9094bbb57e191fe43e9737"
+source = "git+https://github.com/VeoveoAI/veoveo-hub-sdk?rev=2ae51d84ae066f0de12f285aa662da9c15b79e4f#2ae51d84ae066f0de12f285aa662da9c15b79e4f"
 dependencies = [
  "anyhow",
  "aws-lc-rs",
@@ -4301,7 +4301,7 @@ dependencies = [
 [[package]]
 name = "veoveo-hub-sdk-fixture"
 version = "0.1.0"
-source = "git+https://github.com/VeoveoAI/veoveo-hub-sdk?rev=109da8467bfaf79fea9094bbb57e191fe43e9737#109da8467bfaf79fea9094bbb57e191fe43e9737"
+source = "git+https://github.com/VeoveoAI/veoveo-hub-sdk?rev=2ae51d84ae066f0de12f285aa662da9c15b79e4f#2ae51d84ae066f0de12f285aa662da9c15b79e4f"
 dependencies = [
  "anyhow",
  "aws-lc-rs",
@@ -4330,7 +4330,7 @@ dependencies = [
 [[package]]
 name = "veoveo-hub-sdk-macros"
 version = "0.1.0"
-source = "git+https://github.com/VeoveoAI/veoveo-hub-sdk?rev=109da8467bfaf79fea9094bbb57e191fe43e9737#109da8467bfaf79fea9094bbb57e191fe43e9737"
+source = "git+https://github.com/VeoveoAI/veoveo-hub-sdk?rev=2ae51d84ae066f0de12f285aa662da9c15b79e4f#2ae51d84ae066f0de12f285aa662da9c15b79e4f"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -4404,7 +4404,7 @@ dependencies = [
 [[package]]
 name = "veoveo-mcp-embedding"
 version = "0.1.0"
-source = "git+https://github.com/VeoveoAI/veoveo-mcp-embedding?rev=caeb77ba00b3c863597565c03c8e96bef6cbbab6#caeb77ba00b3c863597565c03c8e96bef6cbbab6"
+source = "git+https://github.com/VeoveoAI/veoveo-mcp-embedding?rev=d26f01e70cdfc1f10fb6ea2ac5f3f68f8c0ea41f#d26f01e70cdfc1f10fb6ea2ac5f3f68f8c0ea41f"
 dependencies = [
  "schemars",
  "serde",
@@ -4419,7 +4419,7 @@ dependencies = [
 [[package]]
 name = "veoveo-mcp-thumb"
 version = "0.1.0"
-source = "git+https://github.com/VeoveoAI/veoveo-mcp-thumb?rev=7ae5482bc49d8252ae11014a12ed93d2038cdd39#7ae5482bc49d8252ae11014a12ed93d2038cdd39"
+source = "git+https://github.com/VeoveoAI/veoveo-mcp-thumb?rev=5b5a72b9357a5389e02ae3983db424fa6adeecd9#5b5a72b9357a5389e02ae3983db424fa6adeecd9"
 dependencies = [
  "schemars",
  "serde",
