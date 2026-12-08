@@ -13,26 +13,26 @@ publish = false
 [workspace.dependencies]
 tempfile = "=3.27.0"
 # veoveo-core, pinned to one revision for every core crate.
-veoveo-audit = { git = "https://github.com/VeoveoAI/veoveo-core", rev = "d8b0e6fc857649b2c2dba081fce08946a33b6d97" }
-veoveo-audit-contract = { git = "https://github.com/VeoveoAI/veoveo-core", rev = "d8b0e6fc857649b2c2dba081fce08946a33b6d97" }
-veoveo-fixtures = { git = "https://github.com/VeoveoAI/veoveo-core", rev = "d8b0e6fc857649b2c2dba081fce08946a33b6d97" }
-veoveo-skills = { git = "https://github.com/VeoveoAI/veoveo-core", rev = "d8b0e6fc857649b2c2dba081fce08946a33b6d97" }
-veoveo-store = { git = "https://github.com/VeoveoAI/veoveo-core", rev = "d8b0e6fc857649b2c2dba081fce08946a33b6d97" }
-veoveo-task = { git = "https://github.com/VeoveoAI/veoveo-core", rev = "d8b0e6fc857649b2c2dba081fce08946a33b6d97" }
-veoveo-types = { git = "https://github.com/VeoveoAI/veoveo-core", rev = "d8b0e6fc857649b2c2dba081fce08946a33b6d97" }
+veoveo-audit = { git = "https://github.com/VeoveoAI/veoveo-core", rev = "dfed5a8f76a969e73d23e28563f069a9811b4863" }
+veoveo-audit-contract = { git = "https://github.com/VeoveoAI/veoveo-core", rev = "dfed5a8f76a969e73d23e28563f069a9811b4863" }
+veoveo-fixtures = { git = "https://github.com/VeoveoAI/veoveo-core", rev = "dfed5a8f76a969e73d23e28563f069a9811b4863" }
+veoveo-skills = { git = "https://github.com/VeoveoAI/veoveo-core", rev = "dfed5a8f76a969e73d23e28563f069a9811b4863" }
+veoveo-store = { git = "https://github.com/VeoveoAI/veoveo-core", rev = "dfed5a8f76a969e73d23e28563f069a9811b4863" }
+veoveo-task = { git = "https://github.com/VeoveoAI/veoveo-core", rev = "dfed5a8f76a969e73d23e28563f069a9811b4863" }
+veoveo-types = { git = "https://github.com/VeoveoAI/veoveo-core", rev = "dfed5a8f76a969e73d23e28563f069a9811b4863" }
 # RFC 7523 client assertions for the acceptance callers.
 # The Rust SDK for Veoveo MCP servers: the contract feature for the permission and audit
 # declarations, the server feature for hosting, registration and forwarded identity.
-veoveo-hub-sdk = { git = "https://github.com/VeoveoAI/veoveo-hub-sdk", rev = "2ae51d84ae066f0de12f285aa662da9c15b79e4f", default-features = false }
+veoveo-hub-sdk = { git = "https://github.com/VeoveoAI/veoveo-hub-sdk", rev = "e29ed5ec30623f7ae5c175f0d1beea3b6dbd25bb", default-features = false }
 # Ledger, the SDK's calls fixture server: the consumer the client tests call Artifact for.
-veoveo-hub-sdk-fixture = { git = "https://github.com/VeoveoAI/veoveo-hub-sdk", rev = "2ae51d84ae066f0de12f285aa662da9c15b79e4f" }
+veoveo-hub-sdk-fixture = { git = "https://github.com/VeoveoAI/veoveo-hub-sdk", rev = "e29ed5ec30623f7ae5c175f0d1beea3b6dbd25bb" }
 # Embedding's client: the SDK's knowledge Embedder over its typed `embed` tool, which
 # indexes Artifact's records for their writers.
 # The Thumb server's contract, for pictures of artifacts. It pins this SDK revision, so the two move together.
-veoveo-mcp-thumb = { git = "https://github.com/VeoveoAI/veoveo-mcp-thumb", rev = "5b5a72b9357a5389e02ae3983db424fa6adeecd9", default-features = false }
+veoveo-mcp-thumb = { git = "https://github.com/VeoveoAI/veoveo-mcp-thumb", rev = "010f4facdf7e458dbc5391a07765145a610e98dd", default-features = false }
 # The App's look and its gallery.
 veoveo-hub-ui = { git = "https://github.com/VeoveoAI/veoveo-hub-ui", rev = "ac983d78444d6c453b0fdc87bd9f66b146c8bf3f" }
-veoveo-mcp-embedding = { git = "https://github.com/VeoveoAI/veoveo-mcp-embedding", rev = "d26f01e70cdfc1f10fb6ea2ac5f3f68f8c0ea41f", default-features = false, features = ["client"] }
+veoveo-mcp-embedding = { git = "https://github.com/VeoveoAI/veoveo-mcp-embedding", rev = "3b3a8b0eaace2a168f10fb21d12ba5f6f278c483", default-features = false, features = ["client"] }
 
 anyhow = "=1.0.104"
 # The share route, served beside MCP on the SDK's router.
@@ -52,7 +52,7 @@ hex = "=0.4.3"
 # The SDK's HTTP client release; the registration client and the tests share it.
 reqwest = { version = "=0.13.5", default-features = false }
 # The rmcp fork the SDK pins; Artifact's tool router uses its macros.
-rmcp = { version = "=3.11.0", git = "https://github.com/VeoveoAI/rust-sdk", rev = "1e7caf018db7eb3bed2e81023e10fc0ce58af8a5" }
+rmcp = { version = "=3.12.1", git = "https://github.com/VeoveoAI/rust-sdk", rev = "8aef998adaaad529fe6445df22e2a7bb141fd5a9" }
 rustls = { version = "0.23.43", default-features = false, features = ["ring", "std", "tls12"] }
 # The release the SDK pins exactly.
 sha2 = "=0.11.0"
@@ -69,7 +69,7 @@ url = "=2.5.9"
 chrono = { version = "=0.4.45", default-features = false, features = ["serde", "std"] }
 schemars = { version = "1.2.2", features = ["chrono04", "uuid1"] }
 serde = { version = "=1.0.229", features = ["derive"] }
-serde_json = "=1.0.151"
+serde_json = "=1.0.157"
 # PostgreSQL 19 through the same sqlx release and features as veoveo-core. `sqlx-toml`
 # reads the crate's migration table from its `sqlx.toml`.
 sqlx = { version = "=0.9.0", default-features = false, features = ["postgres", "runtime-tokio", "tls-rustls-ring-native-roots", "uuid", "chrono", "json", "migrate", "macros", "sqlx-toml"] }
