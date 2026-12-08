@@ -55,6 +55,8 @@ mod tests {
     fn the_app_opens_files_only_through_the_hubs_page_and_calls_only_for_pictures() {
         assert!(ADAPTER.contains("`/view/artifact/${artifact.artifactId}/"));
         assert!(ADAPTER.contains("ui.read(address(search, cursor))"));
+        assert!(ADAPTER.contains("ui.read(`artifact://artifacts/${id}`)"));
+        assert!(ADAPTER.contains("({ previewArtifact: item.key })"));
         assert_eq!(
             ADAPTER.matches("ui.tool(").count(),
             2,
