@@ -4263,7 +4263,7 @@ dependencies = [
 [[package]]
 name = "veoveo-hub-ui"
 version = "0.1.0"
-source = "git+https://github.com/VeoveoAI/veoveo-hub-ui?rev=faecdf97eb4185105c8decce50763b3e7b0265b0#faecdf97eb4185105c8decce50763b3e7b0265b0"
+source = "git+https://github.com/VeoveoAI/veoveo-hub-ui?rev=ac983d78444d6c453b0fdc87bd9f66b146c8bf3f#ac983d78444d6c453b0fdc87bd9f66b146c8bf3f"
 
 [[package]]
 name = "veoveo-jose"
@@ -4340,7 +4340,7 @@ dependencies = [
 [[package]]
 name = "veoveo-mcp-embedding"
 version = "0.1.0"
-source = "git+https://github.com/VeoveoAI/veoveo-mcp-embedding?rev=9a10153b871c35fc35bfdbfbbcdc3a737670570c#9a10153b871c35fc35bfdbfbbcdc3a737670570c"
+source = "git+https://github.com/VeoveoAI/veoveo-mcp-embedding?rev=116ea18e0f90cbd988a3e01074c5f7f7dceb3955#116ea18e0f90cbd988a3e01074c5f7f7dceb3955"
 dependencies = [
  "schemars",
  "serde",
@@ -4355,7 +4355,7 @@ dependencies = [
 [[package]]
 name = "veoveo-mcp-thumb"
 version = "0.1.0"
-source = "git+https://github.com/VeoveoAI/veoveo-mcp-thumb?rev=5b206a7fac331e0108f9363d05a4ccbaa39f18a1#5b206a7fac331e0108f9363d05a4ccbaa39f18a1"
+source = "git+https://github.com/VeoveoAI/veoveo-mcp-thumb?rev=d2c06fa87be4a191f0eae51c0054695704c45232#d2c06fa87be4a191f0eae51c0054695704c45232"
 dependencies = [
  "schemars",
  "serde",

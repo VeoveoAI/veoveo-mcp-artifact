@@ -20,8 +20,9 @@ use veoveo_hub_sdk::{
 };
 use veoveo_mcp_artifact::{
     contract::{
-        AccessRequestId, AccessRequests, ArtifactId, ArtifactPermission, CreateDownloadResult,
-        CreateShareLinkResult, ShareLinkId, ShareLinks, SignedTransfer, TransferMethod,
+        AccessRequestId, AccessRequests, ArtifactEntry, ArtifactId, ArtifactPermission,
+        CreateDownloadResult, CreateShareLinkResult, ShareLinkId, ShareLinks, SignedTransfer,
+        TransferMethod,
     },
     mcp::{ArtifactApp, ArtifactMcp, TenantHubs},
     share,
@@ -126,8 +127,15 @@ async fn the_library_app_lists_what_the_listing_holds_under_the_read_permission(
             .await;
         let page = read["result"]["contents"][0]["text"].as_str().unwrap();
         assert!(page.contains("<title>Artifacts</title>"), "{read}");
-        // What the view reads of a listing's page is what the listing says.
-        assert!(page.contains("const { artifact, level } of page.items"));
+        // Both listings and direct preview addresses use the same entry projection.
+        for binding in [
+            "page.items.map(itemOf)",
+            "fields: { ...artifact, level }",
+            "previewArtifact",
+            "ui.read(`artifact://artifacts/${id}`)",
+        ] {
+            assert!(page.contains(binding), "missing library binding {binding}");
+        }
         let listing = hub
             .rpc("resources/read", json!({"uri": "artifact://artifacts"}))
             .await;
@@ -136,7 +144,39 @@ async fn the_library_app_lists_what_the_listing_holds_under_the_read_permission(
                 .unwrap();
         assert_eq!(listed["items"], json!([]));
 
+        let writer = self::hub(
+            &harness,
+            &[
+                ArtifactPermission::ArtifactsRead,
+                ArtifactPermission::ArtifactsWrite,
+            ],
+        );
+        let id = upload(&writer, "pinned-preview.txt", b"exact preview selection").await;
+        let uri = format!("artifact://artifacts/{id}");
+        let exact = hub.rpc("resources/read", json!({ "uri": &uri })).await;
+        let entry: ArtifactEntry =
+            serde_json::from_str(exact["result"]["contents"][0]["text"].as_str().unwrap()).unwrap();
+        assert_eq!(entry.artifact.artifact_id.to_string(), id);
+        assert_eq!(entry.artifact.name.to_string(), "pinned-preview.txt");
+        assert_eq!(serde_json::to_value(entry).unwrap()["level"], "admin");
+
+        let filtered = hub
+            .rpc(
+                "resources/read",
+                json!({ "uri": "artifact://artifacts?name=elsewhere" }),
+            )
+            .await;
+        let filtered: Value =
+            serde_json::from_str(filtered["result"]["contents"][0]["text"].as_str().unwrap())
+                .unwrap();
+        assert_eq!(filtered["items"], json!([]));
+
         let without = self::hub(&harness, &[ArtifactPermission::ArtifactsWrite]);
+        let refused_exact = without.rpc("resources/read", json!({ "uri": uri })).await;
+        assert!(
+            error_message(&refused_exact).contains("artifact.artifacts.read"),
+            "{refused_exact}"
+        );
         let refused = without
             .rpc("resources/read", json!({"uri": "ui://artifact/library"}))
             .await;

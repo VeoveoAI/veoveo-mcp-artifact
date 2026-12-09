@@ -180,6 +180,12 @@ Choosing a card shows a larger picture with the artifact's record as it is, unde
 and next, and Open, which opens `/view/artifact/{artifact_id}/{name}` with `ui/open-link`, so an artifact opens as any
 file does. A media run's outputs are artifacts of the person who ran it, so they are listed and open the same way.
 
+A library preview is addressable by artifact ID. Opening its link reads the
+artifact resource under the current grant, including on a fresh page. A Media
+3D result and a self-contained USDZ use the same library and thumbnail tools as
+other files. The Thumb server owns format selection. A source file committed
+to Lore has its own repository, revision and path and is browsed in Repo Files.
+
 `thumbnails` takes `artifactIds` and `size` and answers, by one request, a picture, nothing, or `pending` for `thumbnail`, and never
 draws. This server decides each read, so a small picture it was handed before, kept on disk beside its keys by artifact, whose bytes
 never change, answers with no call to any other server. Only the rest asks the Thumb server's `ready_thumbnails`, as the same person.

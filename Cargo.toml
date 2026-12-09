@@ -29,10 +29,10 @@ veoveo-hub-sdk-fixture = { git = "https://github.com/VeoveoAI/veoveo-hub-sdk", r
 # Embedding's client: the SDK's knowledge Embedder over its typed `embed` tool, which
 # indexes Artifact's records for their writers.
 # The Thumb server's contract, for pictures of artifacts. It pins this SDK revision, so the two move together.
-veoveo-mcp-thumb = { git = "https://github.com/VeoveoAI/veoveo-mcp-thumb", rev = "5b206a7fac331e0108f9363d05a4ccbaa39f18a1", default-features = false }
+veoveo-mcp-thumb = { git = "https://github.com/VeoveoAI/veoveo-mcp-thumb", rev = "d2c06fa87be4a191f0eae51c0054695704c45232", default-features = false }
 # The App's look and its gallery.
-veoveo-hub-ui = { git = "https://github.com/VeoveoAI/veoveo-hub-ui", rev = "faecdf97eb4185105c8decce50763b3e7b0265b0" }
-veoveo-mcp-embedding = { git = "https://github.com/VeoveoAI/veoveo-mcp-embedding", rev = "9a10153b871c35fc35bfdbfbbcdc3a737670570c", default-features = false, features = ["client"] }
+veoveo-hub-ui = { git = "https://github.com/VeoveoAI/veoveo-hub-ui", rev = "ac983d78444d6c453b0fdc87bd9f66b146c8bf3f" }
+veoveo-mcp-embedding = { git = "https://github.com/VeoveoAI/veoveo-mcp-embedding", rev = "116ea18e0f90cbd988a3e01074c5f7f7dceb3955", default-features = false, features = ["client"] }
 
 anyhow = "=1.0.104"
 # The share route, served beside MCP on the SDK's router.
