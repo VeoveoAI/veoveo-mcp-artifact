@@ -4172,7 +4172,7 @@ dependencies = [
 [[package]]
 name = "veoveo-hub-sdk"
 version = "0.1.0"
-source = "git+https://github.com/VeoveoAI/veoveo-hub-sdk?rev=32f1ed3ec21b04f3d90528c85e6e712515937c59#32f1ed3ec21b04f3d90528c85e6e712515937c59"
+source = "git+https://github.com/VeoveoAI/veoveo-hub-sdk?rev=ed2a4f420b88c1eef89ed3b2fc7f730efcb48316#ed2a4f420b88c1eef89ed3b2fc7f730efcb48316"
 dependencies = [
  "anyhow",
  "axum",
@@ -4224,7 +4224,7 @@ dependencies = [
 [[package]]
 name = "veoveo-hub-sdk-fixture"
 version = "0.1.0"
-source = "git+https://github.com/VeoveoAI/veoveo-hub-sdk?rev=32f1ed3ec21b04f3d90528c85e6e712515937c59#32f1ed3ec21b04f3d90528c85e6e712515937c59"
+source = "git+https://github.com/VeoveoAI/veoveo-hub-sdk?rev=ed2a4f420b88c1eef89ed3b2fc7f730efcb48316#ed2a4f420b88c1eef89ed3b2fc7f730efcb48316"
 dependencies = [
  "anyhow",
  "aws-lc-rs",
@@ -4253,7 +4253,7 @@ dependencies = [
 [[package]]
 name = "veoveo-hub-sdk-macros"
 version = "0.1.0"
-source = "git+https://github.com/VeoveoAI/veoveo-hub-sdk?rev=32f1ed3ec21b04f3d90528c85e6e712515937c59#32f1ed3ec21b04f3d90528c85e6e712515937c59"
+source = "git+https://github.com/VeoveoAI/veoveo-hub-sdk?rev=ed2a4f420b88c1eef89ed3b2fc7f730efcb48316#ed2a4f420b88c1eef89ed3b2fc7f730efcb48316"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -4340,7 +4340,7 @@ dependencies = [
 [[package]]
 name = "veoveo-mcp-embedding"
 version = "0.1.0"
-source = "git+https://github.com/VeoveoAI/veoveo-mcp-embedding?rev=9a10153b871c35fc35bfdbfbbcdc3a737670570c#9a10153b871c35fc35bfdbfbbcdc3a737670570c"
+source = "git+https://github.com/VeoveoAI/veoveo-mcp-embedding?rev=51eb9ba26d0d344d2a467bc0cde8ceab63f774de#51eb9ba26d0d344d2a467bc0cde8ceab63f774de"
 dependencies = [
  "schemars",
  "serde",
@@ -4355,7 +4355,7 @@ dependencies = [
 [[package]]
 name = "veoveo-mcp-thumb"
 version = "0.1.0"
-source = "git+https://github.com/VeoveoAI/veoveo-mcp-thumb?rev=5b206a7fac331e0108f9363d05a4ccbaa39f18a1#5b206a7fac331e0108f9363d05a4ccbaa39f18a1"
+source = "git+https://github.com/VeoveoAI/veoveo-mcp-thumb?rev=c06ab9336fa9458280fa2759f1e3680069410cbf#c06ab9336fa9458280fa2759f1e3680069410cbf"
 dependencies = [
  "schemars",
  "serde",
