@@ -145,8 +145,8 @@ impl Drop for Mesh {
 
 impl Mesh {
     async fn start(harness: &Harness, granted: &[ArtifactPermission]) -> Self {
-        // reqwest is built without a TLS provider; components use rustls with ring.
-        let _ = rustls::crypto::ring::default_provider().install_default();
+        // reqwest is built without a TLS provider; components install the SDK's TLS profile.
+        let _ = veoveo_hub_sdk::tls::install();
         let mut mesh = TestMesh::bind().await;
         mesh.register((*AUTHORIZATION).clone());
         let hubs = Arc::new(TenantHubs::default());

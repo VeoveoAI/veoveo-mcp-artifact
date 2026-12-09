@@ -38,7 +38,7 @@ use config::Args;
 const STORAGE_READINESS: std::time::Duration = std::time::Duration::from_secs(120);
 
 pub async fn run() -> Result<()> {
-    let _ = rustls::crypto::ring::default_provider().install_default();
+    veoveo_hub_sdk::tls::install().context("installing the Veoveo TLS profile")?;
     let _ = dotenvy::dotenv();
     let args = Args::parse();
     let deployment = args.public_deployment()?;

@@ -309,7 +309,7 @@ impl Drop for Mesh {
 
 impl Mesh {
     async fn start(harness: &Harness) -> Self {
-        let _ = rustls::crypto::ring::default_provider().install_default();
+        let _ = veoveo_hub_sdk::tls::install();
         let mut mesh = TestMesh::bind().await;
         let calls = mesh.register((*AUTHORIZATION).clone());
         let hubs = Arc::new(TenantHubs::default());

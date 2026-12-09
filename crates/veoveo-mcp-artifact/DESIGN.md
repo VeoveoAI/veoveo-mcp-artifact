@@ -51,7 +51,8 @@ port         8801
 | [Referrer Policy](https://www.w3.org/TR/referrer-policy/) | The share route's answers carry `Referrer-Policy: no-referrer`. |
 | [MCP Skills extension](https://github.com/modelcontextprotocol/ext-skills) `io.modelcontextprotocol/skills`, SEP-2640, and the [Agent Skills](https://agentskills.io/specification) format | The skills under `skills/`, embedded at build time and served at `skill://artifact/{name}/{path}` through the SDK; see [Skills](#skills) |
 | [Veoveo server registration](https://github.com/VeoveoAI/veoveo-hub-sdk) | Artifact registers through RFC 7591, removes its registration through RFC 7592, and declares its permissions in `ai.veoveo/authorization`. |
-| [PostgreSQL 19](https://www.postgresql.org/docs/19/) | Server 19.0 through sqlx 0.9.0, under the [installation database design](https://github.com/VeoveoAI/veoveo-core/blob/9a6b3ff95469ff19f9ccb513421a57ba6751aa9e/docs/DATABASE.md) of `veoveo-core`. Artifact owns the schema `artifact`, applies its own migrations and runs every statement from a `.sql` file that sqlx checks. Row triggers publish changes on the `artifact` channel. pgvector 0.8.7 in the installation's `_extensions` schema holds the knowledge vectors. |
+| TLS 1.3 | The SDK's [TLS profile](https://github.com/VeoveoAI/veoveo-hub-sdk/blob/main/crates/veoveo-hub-sdk/DESIGN.md#tls-profile), which the binary installs first at startup: `TLS_AES_256_GCM_SHA384` with `MLKEM1024`, then `X25519MLKEM768`, then `secp384r1`. Object storage is reached through aws-sdk-s3's own AWS-LC configuration; see [Bucket Preparation](#bucket-preparation) |
+| [PostgreSQL 19](https://www.postgresql.org/docs/19/) | Server 19.0 through sqlx 0.9.1 on AWS-LC, under the [installation database design](https://github.com/VeoveoAI/veoveo-core/blob/9a6b3ff95469ff19f9ccb513421a57ba6751aa9e/docs/DATABASE.md) of `veoveo-core`. Artifact owns the schema `artifact`, applies its own migrations and runs every statement from a `.sql` file that sqlx checks. Row triggers publish changes on the `artifact` channel. pgvector 0.8.7 in the installation's `_extensions` schema holds the knowledge vectors. |
 | [Veoveo knowledge contract](https://github.com/VeoveoAI/veoveo-hub-sdk) `ai.veoveo/knowledge` | `search_knowledge` over `artifact.artifacts` through the SDK's ready-made PostgreSQL search, embedded through Embedding's `embed` tool with the client of `veoveo-mcp-embedding`; see [Knowledge](#knowledge) |
 | SeaweedFS 4.48 | The installation's object store, run as `weed mini` and pinned by image digest. Artifact uses only the S3 calls listed above through aws-sdk-s3 1.152.0, so an S3-compatible store such as Ceph or AWS S3 can replace it. |
 
@@ -78,7 +79,7 @@ The crate is a library and a binary.
 | Feature | Contains | Depends on |
 |---|---|---|
 | `contract` | `ArtifactId`, the typed resource addresses, every tool request and result, metadata, grant levels and subjects, access requests, upload limits, the `ArtifactPermission` vocabulary, the audit detail types, and `ArtifactProvider` with a `ToolCall` for each served tool and `ReadArtifact`, a `ResourceRead` of one artifact | `veoveo-types`, the SDK's `contract` feature, Serde and Schemars |
-| `client` | `contract` plus `ArtifactClient`, which uploads a stream of known or unknown size and downloads through signed URLs, built on the SDK's `HubClient` | the SDK's `client` feature, reqwest, Tokio and sha2 |
+| `client` | `contract` plus `ArtifactClient`, which uploads a stream of known or unknown size and downloads through signed URLs, built on the SDK's `HubClient` | the SDK's `client` feature, with rustls on AWS-LC for its TLS profile, reqwest, Tokio and sha2 |
 | `server` (default) | the hosted server, persistence and object storage | the SDK's `server` feature, sqlx and aws-sdk-s3 |
 
 A consumer such as Media selects `default-features = false, features = ["client"]` and
@@ -299,8 +300,9 @@ client instead.
 At startup the server creates the bucket when it does not exist, sets CORS to the
 installation's application origins for PUT and GET with the headers the signed URLs
 bind (`content-type` and `if-none-match`), and sets a
-lifecycle rule that aborts incomplete multipart uploads after one day. The server uses aws-sdk-s3 1.152.0 without default features, with rustls on ring
-and without aws-config. It builds two clients from one configuration: one signs URLs
+lifecycle rule that aborts incomplete multipart uploads after one day. The server uses aws-sdk-s3 1.152.0 without default features, with rustls on AWS-LC
+and without aws-config. Its HTTP client builds its own rustls configuration from AWS-LC's
+defaults, which prefer `X25519MLKEM768`, rather than the SDK's TLS profile. It builds two clients from one configuration: one signs URLs
 with the address clients use, because SigV4 binds the Host header, and one makes its
 own calls on the installation network. Both address the bucket by path, so a signed
 URL is `{signing endpoint}/{bucket}/{key}`. An installation can serve the store on a

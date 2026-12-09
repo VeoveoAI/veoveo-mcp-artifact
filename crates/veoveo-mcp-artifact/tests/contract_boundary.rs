@@ -5,7 +5,8 @@
 use std::{collections::BTreeSet, process::Command};
 
 /// Package names the contract feature must not reach: these families and their
-/// `-`-suffixed members, every AWS crate, and core's store and fixtures.
+/// `-`-suffixed members, every crate of the AWS SDK for Rust, and core's store and
+/// fixtures.
 fn forbidden(name: &str) -> bool {
     const FAMILIES: [&str; 5] = ["sqlx", "tokio", "hyper", "reqwest", "rmcp"];
     in_family(name, &FAMILIES) || server_only(name)
@@ -30,8 +31,11 @@ fn in_family(name: &str, families: &[&str]) -> bool {
     })
 }
 
+/// The AWS SDK for Rust's crates are `aws-*`; AWS-LC, `aws-lc-*`, is the crypto library
+/// of the SDK's TLS profile, which every client reaches through rustls.
 fn server_only(name: &str) -> bool {
-    name.starts_with("aws-") || matches!(name, "veoveo-store" | "veoveo-fixtures")
+    (name.starts_with("aws-") && !name.starts_with("aws-lc-"))
+        || matches!(name, "veoveo-store" | "veoveo-fixtures")
 }
 
 /// The packages the crate reaches with only `feature` on, as a consumer's build
@@ -127,6 +131,8 @@ fn the_boundary_names_server_dependencies() {
         "tokio",
         "veoveo-audit-contract",
         "veoveo-hub-sdk",
+        "aws-lc-rs",
+        "aws-lc-sys",
     ] {
         assert!(!forbidden_to_clients(name), "{name}");
     }

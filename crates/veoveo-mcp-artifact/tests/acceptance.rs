@@ -171,8 +171,8 @@ struct Installation {
 
 impl Installation {
     fn from_env() -> Result<Self> {
-        // reqwest is built without a TLS provider; Artifact uses rustls with ring.
-        let _ = rustls::crypto::ring::default_provider().install_default();
+        // reqwest is built without a TLS provider; Artifact installs the SDK's TLS profile.
+        let _ = veoveo_hub_sdk::tls::install();
         let hub = std::env::var("VEOVEO_ACCEPTANCE_HUB")
             .context("VEOVEO_ACCEPTANCE_HUB names the Hub origin")?;
         let bearers = AcceptanceBearers::load(|name| std::env::var(name).ok())?;
