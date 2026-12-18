@@ -63,6 +63,7 @@ fn token(granted: &[ArtifactPermission]) -> String {
             expires_at: now + TimeDelta::minutes(5),
         },
         principal: principal.clone(),
+        app: None,
     };
     HubInternalTokenIssuer::new(
         TokenIssuer::parse(testing::TEST_ISSUER).unwrap(),

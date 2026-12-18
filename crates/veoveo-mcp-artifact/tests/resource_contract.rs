@@ -1,8 +1,9 @@
 //! Artifact's resource addresses: round trips, reserved characters, filters, cursors,
 //! malformed identifiers, wrong parents and unsupported or duplicate query parameters.
+use veoveo_hub_sdk::{calls::ResourceRead, definition::TemplateRead};
 use veoveo_mcp_artifact::contract::{
     AccessRequestRole, ArtifactId, ArtifactResource, ArtifactResourceError, MediaType, NamePrefix,
-    ReleaseState, UploadId, UploadState,
+    ReadArtifactDescription, ReleaseState, UploadId, UploadState,
 };
 use veoveo_types::PrincipalId;
 
@@ -19,6 +20,17 @@ fn records_and_collections_round_trip() {
     assert_eq!(
         round_trip(ArtifactResource::artifact(artifact)),
         format!("artifact://artifacts/{artifact}")
+    );
+    let description = ArtifactResource::ArtifactDescription(artifact);
+    assert!(!description.is_subscribable());
+    let read = ReadArtifactDescription::from_address(&description).unwrap();
+    assert_eq!(
+        round_trip(description),
+        format!("artifact://artifacts/{artifact}/description")
+    );
+    assert_eq!(
+        read.uri().unwrap().as_str(),
+        format!("artifact://artifacts/{artifact}/description")
     );
     assert_eq!(
         round_trip(ArtifactResource::Grants(artifact)),

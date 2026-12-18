@@ -6,6 +6,7 @@
 use veoveo_hub_sdk::{
     calls::{ProviderContract, ResourceRead, ToolCall},
     definition::{CollectionResource, Product, TemplateRead},
+    ontology::OntologyDescription,
 };
 use veoveo_types::ServerSlug;
 
@@ -162,6 +163,36 @@ impl TemplateRead for ReadArtifact {
         }
     }
 }
+
+/// A semantic description of a caller-visible artifact.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct ReadArtifactDescription {
+    pub artifact: ArtifactId,
+}
+
+impl ResourceRead for ReadArtifactDescription {
+    type Provider = ArtifactProvider;
+    type Address = ArtifactResource;
+    type Content = OntologyDescription;
+
+    fn address(&self) -> ArtifactResource {
+        ArtifactResource::ArtifactDescription(self.artifact)
+    }
+}
+
+impl TemplateRead for ReadArtifactDescription {
+    const TEMPLATE: &'static str = "artifact://artifacts/{artifact_id}/description";
+    fn from_address(address: &ArtifactResource) -> Option<Self> {
+        if let ArtifactResource::ArtifactDescription(artifact) = address {
+            Some(Self {
+                artifact: *artifact,
+            })
+        } else {
+            None
+        }
+    }
+}
+
 #[derive(Debug, Clone)]
 pub struct ReadArtifacts {
     pub filter: Option<super::ArtifactFilter>,

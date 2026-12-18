@@ -84,6 +84,11 @@ pub enum ArtifactResource {
         #[resource(variable = "artifact_id", error = |_| ArtifactResourceError::InvalidId)]
         ArtifactId,
     ),
+    #[resource(template = "artifact://artifacts/{artifact_id}/description")]
+    ArtifactDescription(
+        #[resource(variable = "artifact_id", error = |_| ArtifactResourceError::InvalidId)]
+        ArtifactId,
+    ),
     #[resource(template = "artifact://artifacts/{artifact_id}/grants")]
     Grants(
         #[resource(variable = "artifact_id", error = |_| ArtifactResourceError::InvalidId)]
@@ -138,7 +143,7 @@ impl ArtifactResource {
             | Self::Grants(_)
             | Self::Upload(_)
             | Self::StorageUsage => true,
-            Self::Docs | Self::Document(_) | Self::Contract => false,
+            Self::Docs | Self::Document(_) | Self::Contract | Self::ArtifactDescription(_) => false,
         }
     }
 }

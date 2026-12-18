@@ -131,13 +131,15 @@ the artifact private.
 |---|---|
 | `artifact://artifacts{?owner,media_type,name,release_state,cursor}` | A page of artifacts the caller may read, newest first |
 | `artifact://artifacts/{artifact_id}` | The artifact's metadata |
+| `artifact://artifacts/{artifact_id}/description` | The caller-readable artifact's JSON-LD description |
 | `artifact://artifacts/{artifact_id}/grants` | Its grants, for administrators |
 | `artifact://artifacts/{artifact_id}/share-links{?cursor}` | Its share links without their secrets, for administrators |
 | `artifact://uploads{?state,cursor}`, `artifact://uploads/{upload_id}` | The caller's uploads and their state |
 | `artifact://access-requests{?role,state,cursor}` | Requests the caller made, or can decide |
 | `artifact://storage-usage` | The tenant's stored and reserved bytes against its quota |
 
-Single resources and the first page of each collection accept subscriptions. A
+Descriptions are read on demand. Other single resources and the first page of
+each collection accept subscriptions. A
 change to an artifact, its grants or its share links reaches that artifact's resources
 and every artifact listing; a change to an upload reaches that upload and the upload
 listing; a change to an access request reaches every access-request listing of its
@@ -365,6 +367,18 @@ level without an expiry, unless a grant it already holds gives at least that lev
 without one, and records the grant change beside the decision. The access-request
 listing holds the requests the caller made, those on artifacts it administers, or,
 without a role, both, newest first.
+
+## Ontology
+
+The [SDK description role](https://github.com/VeoveoAI/veoveo-hub-sdk/blob/main/crates/veoveo-hub-sdk/DESIGN.md#ontology)
+and the knowledge collection share the artifact member template. The description
+uses the same artifact ID and repeats the ordinary, caller-scoped row read.
+It identifies that resource as a `http://www.w3.org/ns/prov#Entity` with a
+no-store response. It contains no free-form upload metadata, grant details,
+transfer URLs or links inferred from a supplied file name or Task identifier.
+An artifact reader needs no access to the producing server. The owner of an
+activity can describe its generation relationship after verifying the activity
+and its outputs under the caller's independent grants.
 
 ## Knowledge
 

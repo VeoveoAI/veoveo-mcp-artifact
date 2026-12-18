@@ -16,8 +16,8 @@ mod vocabulary;
 
 pub use audit::*;
 pub use calls::{
-    ArtifactProvider, ReadAccessRequests, ReadArtifact, ReadArtifacts, ReadGrants, ReadShareLinks,
-    ReadStorageUsage, ReadUpload, ReadUploads,
+    ArtifactProvider, ReadAccessRequests, ReadArtifact, ReadArtifactDescription, ReadArtifacts,
+    ReadGrants, ReadShareLinks, ReadStorageUsage, ReadUpload, ReadUploads,
 };
 pub use collections::*;
 pub use ids::{AccessRequestId, ArtifactId, ArtifactIdentifierError, ShareLinkId, UploadId};

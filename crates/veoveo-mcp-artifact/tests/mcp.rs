@@ -68,6 +68,7 @@ fn token(granted: &[ArtifactPermission]) -> String {
             expires_at: now + TimeDelta::minutes(5),
         },
         principal: principal.clone(),
+        app: None,
     };
     HubInternalTokenIssuer::new(
         TokenIssuer::parse(testing::TEST_ISSUER).unwrap(),
@@ -160,6 +161,24 @@ async fn the_library_app_lists_what_the_listing_holds_under_the_read_permission(
         assert_eq!(entry.artifact.name.to_string(), "pinned-preview.txt");
         assert_eq!(serde_json::to_value(entry).unwrap()["level"], "admin");
 
+        let description_uri = format!("{uri}/description");
+        let description = hub
+            .rpc("resources/read", json!({"uri": &description_uri}))
+            .await;
+        let result = &description["result"];
+        assert_eq!(result["_meta"]["ai.veoveo/ontology"], json!({"revision":1}));
+        assert_eq!(result["ttlMs"], 0);
+        assert_eq!(result["cacheScope"], "private");
+        let contents = result["contents"].as_array().unwrap();
+        assert_eq!(contents.len(), 1);
+        assert_eq!(contents[0]["uri"], description_uri);
+        assert_eq!(contents[0]["mimeType"], "application/ld+json");
+        let node: Value = serde_json::from_str(contents[0]["text"].as_str().unwrap()).unwrap();
+        assert_eq!(
+            node,
+            json!({"@id": &uri, "@type": ["http://www.w3.org/ns/prov#Entity"]})
+        );
+
         let filtered = hub
             .rpc(
                 "resources/read",
@@ -176,6 +195,13 @@ async fn the_library_app_lists_what_the_listing_holds_under_the_read_permission(
         assert!(
             error_message(&refused_exact).contains("artifact.artifacts.read"),
             "{refused_exact}"
+        );
+        let refused_description = without
+            .rpc("resources/read", json!({"uri": &description_uri}))
+            .await;
+        assert!(
+            error_message(&refused_description).contains("artifact.artifacts.read"),
+            "{refused_description}"
         );
         let refused = without
             .rpc("resources/read", json!({"uri": "ui://artifact/library"}))
@@ -236,6 +262,34 @@ async fn discovery_lists_every_tool_and_resource() {
         ] {
             assert!(uris.contains(&expected), "{expected} in {uris:?}");
         }
+        let discovery = hub.rpc("server/discover", json!({})).await;
+        assert_eq!(
+            discovery["result"]["capabilities"]["extensions"]["ai.veoveo/ontology"],
+            json!({"revision":1,"roles":["description"]})
+        );
+        let templates = hub.rpc("resources/templates/list", json!({})).await;
+        let templates = templates["result"]["resourceTemplates"].as_array().unwrap();
+        let record = templates
+            .iter()
+            .find(|template| template["uriTemplate"] == "artifact://artifacts/{artifact_id}")
+            .unwrap();
+        assert!(record["_meta"]["ai.veoveo/knowledge"].is_object());
+        assert_eq!(
+            record["_meta"]["ai.veoveo/ontology"],
+            json!({
+                "revision":1,
+                "descriptionTemplate":"artifact://artifacts/{artifact_id}/description",
+                "bindings":{"artifact_id":"artifact_id"}
+            })
+        );
+        let description = templates
+            .iter()
+            .find(|template| {
+                template["uriTemplate"] == "artifact://artifacts/{artifact_id}/description"
+            })
+            .unwrap();
+        assert_eq!(description["mimeType"], "application/ld+json");
+        assert!(description["_meta"]["ai.veoveo/ontology"].is_null());
         let prompts = hub.rpc("prompts/list", json!({})).await;
         let names: Vec<&str> = prompts["result"]["prompts"]
             .as_array()

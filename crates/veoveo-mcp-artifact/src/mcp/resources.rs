@@ -2,14 +2,16 @@
 use super::{ArtifactMcp, errors::store_error, identity};
 use crate::contract::{
     AccessRequests, ArtifactEntry, ArtifactPermission, Artifacts, Grants, ReadAccessRequests,
-    ReadArtifact, ReadArtifacts, ReadGrants, ReadShareLinks, ReadStorageUsage, ReadUpload,
-    ReadUploads, ShareLinks, StorageUsage, UploadRecord, Uploads,
+    ReadArtifact, ReadArtifactDescription, ReadArtifacts, ReadGrants, ReadShareLinks,
+    ReadStorageUsage, ReadUpload, ReadUploads, ShareLinks, StorageUsage, UploadRecord, Uploads,
 };
 use chrono::Utc;
 use rmcp::{ErrorData, RoleServer, service::RequestContext};
 use veoveo_hub_sdk::{
+    calls::ResourceRead,
     definition::ReadCollection,
     hosting::{ReadCache, ResourceBuilder, RoutePolicy, RoutesBuilder, hub_identity},
+    ontology::{OntologyDescription, VocabularyIri},
 };
 use veoveo_types::{LiveKeyset, Page, Pager};
 
@@ -22,6 +24,12 @@ pub(super) fn register(routes: RoutesBuilder<ArtifactMcp>) -> RoutesBuilder<Arti
             ResourceBuilder::new("Artifact")
                 .knowledge(super::knowledge::collection())
                 .reader(read_artifact)
+                .policy(policy())
+                .cache(ReadCache::NoStore),
+        )
+        .ontology::<ReadArtifact, ReadArtifactDescription, _, _>(
+            ResourceBuilder::new("Artifact description")
+                .reader(read_artifact_description)
                 .policy(policy())
                 .cache(ReadCache::NoStore),
         )
@@ -93,6 +101,27 @@ async fn read_artifact(
     Ok(ArtifactEntry {
         artifact: visible.record,
         level: visible.level,
+    })
+}
+async fn read_artifact_description(
+    domain: ArtifactMcp,
+    read: ReadArtifactDescription,
+    context: RequestContext<RoleServer>,
+) -> Result<OntologyDescription, ErrorData> {
+    let record = ReadArtifact {
+        artifact: read.artifact,
+    };
+    read_artifact(domain, record, context).await?;
+    let id = record
+        .uri()
+        .map_err(|_| ErrorData::internal_error("Artifact description address unavailable", None))?;
+    Ok(OntologyDescription {
+        id,
+        types: vec![
+            VocabularyIri::new("http://www.w3.org/ns/prov#Entity").expect("PROV Entity IRI"),
+        ],
+        direct: Default::default(),
+        reverse: Default::default(),
     })
 }
 async fn read_upload(

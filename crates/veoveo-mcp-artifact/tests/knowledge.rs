@@ -267,6 +267,7 @@ fn forwarded_to_ledger() -> IssuedHubInternalToken {
             expires_at: now + TimeDelta::minutes(5),
         },
         principal: principal.clone(),
+        app: None,
     };
     HubInternalTokenIssuer::new(
         TokenIssuer::parse(testing::TEST_ISSUER).unwrap(),
@@ -553,6 +554,16 @@ async fn a_group_grant_gained_or_lost_changes_what_search_returns() {
         let artifact = support::available(harness.service.store(), &owner, request).await;
         let query = text("lantern");
         assert!(mesh.search(query.clone()).await.is_empty());
+        let description_uri = format!("{}/description", uri(artifact));
+        let before = mesh
+            .running
+            .request(
+                "artifact",
+                "resources/read",
+                json!({"uri": &description_uri}),
+            )
+            .await;
+        assert!(before["error"].is_object(), "{before}");
 
         // The test user is in `engineering`; a grant to it lets the search find it.
         let grant = GrantArtifactRequest {
@@ -567,6 +578,21 @@ async fn a_group_grant_gained_or_lost_changes_what_search_returns() {
             .await
             .unwrap();
         assert_eq!(mesh.search(query.clone()).await, [uri(artifact)]);
+        let granted = mesh
+            .running
+            .request(
+                "artifact",
+                "resources/read",
+                json!({"uri": &description_uri}),
+            )
+            .await;
+        let node: Value =
+            serde_json::from_str(granted["result"]["contents"][0]["text"].as_str().unwrap())
+                .unwrap();
+        assert_eq!(
+            node,
+            json!({"@id":uri(artifact),"@type":["http://www.w3.org/ns/prov#Entity"]})
+        );
 
         harness
             .service
@@ -574,6 +600,15 @@ async fn a_group_grant_gained_or_lost_changes_what_search_returns() {
             .await
             .unwrap();
         assert!(mesh.search(query).await.is_empty());
+        let revoked = mesh
+            .running
+            .request(
+                "artifact",
+                "resources/read",
+                json!({"uri": &description_uri}),
+            )
+            .await;
+        assert!(revoked["error"].is_object(), "{revoked}");
     })
     .await;
 }

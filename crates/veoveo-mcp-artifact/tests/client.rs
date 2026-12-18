@@ -103,6 +103,7 @@ fn forwarded(server: ServerSlug, permissions: BTreeSet<PermissionName>) -> Issue
             expires_at: now + TimeDelta::minutes(5),
         },
         principal: principal.clone(),
+        app: None,
     };
     HubInternalTokenIssuer::new(
         TokenIssuer::parse(testing::TEST_ISSUER).unwrap(),
