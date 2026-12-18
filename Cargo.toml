@@ -23,16 +23,16 @@ veoveo-types = { git = "https://github.com/VeoveoAI/veoveo-core", rev = "559157c
 # RFC 7523 client assertions for the acceptance callers.
 # The Rust SDK for Veoveo MCP servers: the contract feature for the permission and audit
 # declarations, the server feature for hosting, registration and forwarded identity.
-veoveo-hub-sdk = { git = "https://github.com/VeoveoAI/veoveo-hub-sdk", rev = "acc9b8a92de9d06258a9b78c6d29472ea59aaf79", default-features = false }
+veoveo-hub-sdk = { git = "https://github.com/VeoveoAI/veoveo-hub-sdk", rev = "ae164c548ee9b9408bceef4f704aa359e3733742", default-features = false }
 # Ledger, the SDK's calls fixture server: the consumer the client tests call Artifact for.
-veoveo-hub-sdk-fixture = { git = "https://github.com/VeoveoAI/veoveo-hub-sdk", rev = "acc9b8a92de9d06258a9b78c6d29472ea59aaf79" }
+veoveo-hub-sdk-fixture = { git = "https://github.com/VeoveoAI/veoveo-hub-sdk", rev = "ae164c548ee9b9408bceef4f704aa359e3733742" }
 # Embedding's client: the SDK's knowledge Embedder over its typed `embed` tool, which
 # indexes Artifact's records for their writers.
 # The Thumb server's contract, for pictures of artifacts. It pins this SDK revision, so the two move together.
-veoveo-mcp-thumb = { git = "https://github.com/VeoveoAI/veoveo-mcp-thumb", rev = "241f3d100605ff92301573128b71a4f0626c8ac7", default-features = false }
+veoveo-mcp-thumb = { git = "https://github.com/VeoveoAI/veoveo-mcp-thumb", rev = "6af3f23070f71fa469d6404f43935d9e4398d148", default-features = false }
 # The App's look and its gallery.
 veoveo-hub-ui = { git = "https://github.com/VeoveoAI/veoveo-hub-ui", rev = "ac983d78444d6c453b0fdc87bd9f66b146c8bf3f" }
-veoveo-mcp-embedding = { git = "https://github.com/VeoveoAI/veoveo-mcp-embedding", rev = "2f4f31918b7883d57d107ad5c467f7cb3256a936", default-features = false, features = ["client"] }
+veoveo-mcp-embedding = { git = "https://github.com/VeoveoAI/veoveo-mcp-embedding", rev = "1a3ecdbb25e5c23c7872a5cce81d5d3224a91a2a", default-features = false, features = ["client"] }
 
 anyhow = "=1.0.104"
 # The share route, served beside MCP on the SDK's router.
