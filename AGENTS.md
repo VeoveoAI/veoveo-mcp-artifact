@@ -35,7 +35,8 @@ These rules apply to veoveo-mcp-artifact.
   a task runner or shell scripts that hold test logic.
 - Pin exact versions and image digests. When changing a pin, verify the latest stable
   release at its source.
-- Run `docker build --target check .` on macOS and on Linux before pushing. The `check`
+- Docker can run the component checks with `docker build --target check .`. Choose checks
+  and platforms to suit the task. The `check`
   and `build` stages keep Cargo's registry, its Git checkouts and the workspace `target/`
   in BuildKit cache mounts, so consecutive checks reuse compiled crates. These caches
   live only in the build host's BuildKit, are built by the operator from our own

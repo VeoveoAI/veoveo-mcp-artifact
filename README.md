@@ -15,7 +15,7 @@ design and operational contract.
 | `crates/veoveo-mcp-artifact` | The library and binary. The `contract` feature holds Artifact's public types and typed calls, the `client` feature adds `ArtifactClient` for consumers' uploads and downloads, and the default `server` feature adds the MCP server, persistence, object storage and the sweep |
 | `crates/veoveo-mcp-artifact/migrations/` | The `artifact` schema, applied in the server's own PostgreSQL schema at startup |
 | `.sqlx/` | sqlx's checked metadata for every query the workspace compiles |
-| `Dockerfile` | The `dev` environment, the `check` gate, the release `build` and the `runtime` image |
+| `Dockerfile` | The `dev` environment, the `check` stage, the release `build` and the `runtime` image |
 | `rust-toolchain.toml`, `rustfmt.toml`, `clippy.toml`, `deny.toml` | The pinned toolchain, code rules and dependency rules |
 
 ## Using The Contract
@@ -125,7 +125,9 @@ and serves MCP at `{public_base_url}/artifact/mcp`. Share links name
 URL when the installation has no public origin. That route answers people without an
 account, so the installation routes it to the server without the Hub.
 
-## Gate
+## Checks
+
+Docker is a recommended option for running component checks.
 
 ```sh
 docker build --target check .

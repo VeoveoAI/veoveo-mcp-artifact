@@ -68,8 +68,8 @@ on the content domain is the one read the server streams.
 - `cargo test -p veoveo-mcp-artifact` with the PostgreSQL 19 server programs, pgvector
   0.8.7 for them, and `weed` (SeaweedFS) on `PATH`, as the `dev` image provides them.
 - `cargo test -p veoveo-mcp-artifact --no-default-features --features contract` checks
-  the contract alone. `tests/client.rs` needs the `client` feature, so the gate runs
+  the contract alone. `tests/client.rs` needs the `client` feature, so the Docker check target runs
   nextest with `--all-features`.
 - `tests/database_conformance.rs` runs core's database checks over every statement and
   the `artifact` schema; regenerate `.sqlx` before running it.
-- `docker build --target check .` runs the gate.
+- `docker build --target check .` is a recommended option for component checks.
