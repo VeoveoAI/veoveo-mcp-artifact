@@ -279,7 +279,8 @@ async fn discovery_lists_every_tool_and_resource() {
             json!({
                 "revision":1,
                 "descriptionTemplate":"artifact://artifacts/{artifact_id}/description",
-                "bindings":{"artifact_id":"artifact_id"}
+                "bindings":{"artifact_id":"artifact_id"},
+                "shape":{"@type":["http://www.w3.org/ns/shacl#NodeShape"],"http://www.w3.org/ns/shacl#targetClass":[{"@id":"http://www.w3.org/ns/prov#Entity"}]}
             })
         );
         let description = templates

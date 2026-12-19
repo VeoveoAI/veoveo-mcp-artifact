@@ -380,6 +380,13 @@ An artifact reader needs no access to the producing server. The owner of an
 activity can describe its generation relationship after verifying the activity
 and its outputs under the caller's independent grants.
 
+Declare that same entity type once for the knowledge collection, the
+template's SDK SHACL target class, the description and each search hit.
+The shape declares no neighboring records. A restriction to a type
+this owner does not assert excludes the collection before embedding or
+ranking. A name, MIME type, supplied tag or another server's observation
+does not change the types Artifact asserts.
+
 ## Knowledge
 
 Artifact expresses the knowledge contract, `ai.veoveo/knowledge`, with the SDK's

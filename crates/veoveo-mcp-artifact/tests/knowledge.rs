@@ -578,6 +578,14 @@ async fn a_group_grant_gained_or_lost_changes_what_search_returns() {
             .await
             .unwrap();
         assert_eq!(mesh.search(query.clone()).await, [uri(artifact)]);
+        let typed=mesh.call("search_knowledge",json!({"parts":query.clone(),"types":["http://www.w3.org/ns/prov#Entity"]})).await;
+        let hits=typed["result"]["structuredContent"]["hits"].as_array().expect("typed search hits");
+        assert_eq!(hits.len(),1);
+        assert_eq!(hits[0]["uri"],uri(artifact));
+        assert_eq!(hits[0]["types"],json!(["http://www.w3.org/ns/prov#Entity"]));
+        let disjoint=mesh.call("search_knowledge",json!({"parts":text("fixture disjoint vocabulary class"),"types":["https://schema.org/ImageObject"]})).await;
+        assert_eq!(disjoint["result"]["structuredContent"]["hits"],json!([]));
+        assert!(mesh.seen("fixture disjoint vocabulary class").is_empty(),"disjoint source excluded before embedding");
         let granted = mesh
             .running
             .request(
@@ -599,7 +607,8 @@ async fn a_group_grant_gained_or_lost_changes_what_search_returns() {
             .revoke_artifact_grant(&owner.caller(), artifact, &grant.subject, Utc::now())
             .await
             .unwrap();
-        assert!(mesh.search(query).await.is_empty());
+        let revoked_search=mesh.call("search_knowledge",json!({"parts":query,"types":["http://www.w3.org/ns/prov#Entity"]})).await;
+        assert_eq!(revoked_search["result"]["structuredContent"]["hits"],json!([]));
         let revoked = mesh
             .running
             .request(

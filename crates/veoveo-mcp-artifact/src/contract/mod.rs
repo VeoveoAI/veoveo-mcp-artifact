@@ -53,3 +53,9 @@ pub use vocabulary::{
     AccessRequestDecision, AccessRequestState, ArtifactPermission, ArtifactState, ReleaseState,
     UploadForm, UploadState,
 };
+
+/// The uniform vocabulary class asserted by the artifact owner.
+pub fn artifact_type() -> veoveo_hub_sdk::ontology::VocabularyIri {
+    veoveo_hub_sdk::ontology::VocabularyIri::new("http://www.w3.org/ns/prov#Entity")
+        .expect("PROV Entity IRI")
+}

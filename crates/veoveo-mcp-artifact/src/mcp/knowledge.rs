@@ -24,8 +24,8 @@ use veoveo_hub_sdk::{
     hosting::{ToolError, hub_identity},
     knowledge::{
         ContentPart, ContentParts, HeaderName, HeaderValue, KnowledgeCollection, KnowledgeHit,
-        KnowledgeValueError, MediaHeaders, MediaSize, Modality, PgKnowledge, PgKnowledgeSource,
-        PgKnowledgeTable, SignedMedia, SignedUrl, Snippet,
+        KnowledgeTypes, KnowledgeValueError, MediaHeaders, MediaSize, Modality, PgKnowledge,
+        PgKnowledgeSource, PgKnowledgeTable, SignedMedia, SignedUrl, Snippet,
     },
 };
 use veoveo_mcp_embedding::{client::EmbeddingClient, contract::MAX_SOURCE_BYTES};
@@ -33,7 +33,9 @@ use veoveo_task::{TaskError, TaskFailure, TaskRuntime, TaskTransition};
 use veoveo_types::ResourceAddress as _;
 
 use crate::{
-    contract::{ArtifactId, ArtifactRecord, ArtifactResource, ArtifactState, MediaType},
+    contract::{
+        ArtifactId, ArtifactRecord, ArtifactResource, ArtifactState, MediaType, artifact_type,
+    },
     storage::{ObjectKey, StorageError},
     store::{ArtifactStoreError, KnowledgeArtifact},
 };
@@ -43,6 +45,10 @@ use super::{ArtifactMcp, errors::store_error, identity};
 /// Artifact's one searchable collection.
 pub fn collection() -> KnowledgeCollection {
     KnowledgeCollection::parse("artifact.artifacts").expect("Artifact's collection")
+}
+
+fn artifact_types() -> KnowledgeTypes {
+    KnowledgeTypes::new(vec![artifact_type()]).expect("Artifact class")
 }
 
 /// Artifact's search: its artifacts, embedded through Embedding for their writers.
@@ -70,6 +76,10 @@ impl PgKnowledgeSource<ArtifactMcp> for Artifacts {
 
     fn collection(&self) -> KnowledgeCollection {
         collection()
+    }
+
+    fn types(&self) -> KnowledgeTypes {
+        artifact_types()
     }
 
     fn table(&self) -> PgKnowledgeTable {
@@ -222,6 +232,7 @@ fn hit(record: &ArtifactRecord) -> Result<KnowledgeHit, McpError> {
     Ok(KnowledgeHit {
         uri,
         collection: collection(),
+        types: artifact_types(),
         title: record.name.as_str().to_owned(),
         snippet: Snippet::new(snippet),
         modified_at: record.available_at,

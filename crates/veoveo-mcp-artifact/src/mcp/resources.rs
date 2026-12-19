@@ -4,6 +4,7 @@ use crate::contract::{
     AccessRequests, ArtifactEntry, ArtifactPermission, Artifacts, Grants, ReadAccessRequests,
     ReadArtifact, ReadArtifactDescription, ReadArtifacts, ReadGrants, ReadShareLinks,
     ReadStorageUsage, ReadUpload, ReadUploads, ShareLinks, StorageUsage, UploadRecord, Uploads,
+    artifact_type,
 };
 use chrono::Utc;
 use rmcp::{ErrorData, RoleServer, service::RequestContext};
@@ -11,7 +12,7 @@ use veoveo_hub_sdk::{
     calls::ResourceRead,
     definition::ReadCollection,
     hosting::{ReadCache, ResourceBuilder, RoutePolicy, RoutesBuilder, hub_identity},
-    ontology::{OntologyDescription, VocabularyIri},
+    ontology::{OntologyDescription, ontology_shape},
 };
 use veoveo_types::{LiveKeyset, Page, Pager};
 
@@ -27,7 +28,8 @@ pub(super) fn register(routes: RoutesBuilder<ArtifactMcp>) -> RoutesBuilder<Arti
                 .policy(policy())
                 .cache(ReadCache::NoStore),
         )
-        .ontology::<ReadArtifact, ReadArtifactDescription, _, _>(
+        .ontology_shaped::<ReadArtifact, ReadArtifactDescription, _, _>(
+            ontology_shape(artifact_type(), vec![]).expect("Artifact Entity shape"),
             ResourceBuilder::new("Artifact description")
                 .reader(read_artifact_description)
                 .policy(policy())
@@ -117,9 +119,7 @@ async fn read_artifact_description(
         .map_err(|_| ErrorData::internal_error("Artifact description address unavailable", None))?;
     Ok(OntologyDescription {
         id,
-        types: vec![
-            VocabularyIri::new("http://www.w3.org/ns/prov#Entity").expect("PROV Entity IRI"),
-        ],
+        types: vec![artifact_type()],
         direct: Default::default(),
         reverse: Default::default(),
     })
