@@ -10,6 +10,10 @@ and MCP carry only metadata and decisions. A person who opens a file in a browse
 on the installation's content domain instead, where the server streams it, because a signed
 URL is an attachment on the Hub's own host.
 
+Artifact readers exchange exact resource addresses and grants through the shared MCP contracts.
+Keep the Git revision of the Hub SDK aligned across these contracts and
+their consumers so they share one set of Rust request and resource types.
+
 ## Service Identity
 
 ```text
