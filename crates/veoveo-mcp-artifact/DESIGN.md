@@ -197,6 +197,11 @@ refusal of the exact read and loss of listing access.
 The minute interval also applies after a failed first read or recheck.
 Verify that the visible library can recover through a new first resource
 page with the current name filter. No previous preview reopens on recovery.
+Each opening requests the large picture through `thumbnail`. A listing
+recheck also refreshes the open picture and visible cards through the
+gallery's existing tools. Check a readable record with a failed picture
+read and a healthy neighbor. The previous picture disappears while record
+navigation remains available.
 
 A Media 3D result and a self-contained USDZ use the same library and thumbnail tools as
 other files. The Thumb server owns format selection. A source file committed
