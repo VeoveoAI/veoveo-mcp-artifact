@@ -31,7 +31,7 @@ veoveo-hub-sdk-fixture = { git = "https://github.com/VeoveoAI/veoveo-hub-sdk", r
 # The Thumb server's contract, for pictures of artifacts. It pins this SDK revision, so the two move together.
 veoveo-mcp-thumb = { git = "https://github.com/VeoveoAI/veoveo-mcp-thumb", rev = "6d64c3df3cf454c16e739248f109da360bbacac9", default-features = false }
 # The App's look and its gallery.
-veoveo-hub-ui = { git = "https://github.com/VeoveoAI/veoveo-hub-ui", rev = "88cb4810a8a19c7e45a2e9c065c73f3bb0476859" }
+veoveo-hub-ui = { git = "https://github.com/VeoveoAI/veoveo-hub-ui", rev = "813c4e50948d7e1e63794c00641970f66a5c5d9f" }
 veoveo-mcp-embedding = { git = "https://github.com/VeoveoAI/veoveo-mcp-embedding", rev = "10cbb853eed7aeb2ca5bc9ef2d893637cfb71d51", default-features = false, features = ["client"] }
 
 anyhow = "=1.0.104"

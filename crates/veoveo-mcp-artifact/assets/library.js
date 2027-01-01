@@ -25,12 +25,12 @@ veoveoGallery((ui) => {
     placeholder: "Name starts with",
     remoteSearch: true,
     refresh: true,
+    recheckAfter: 60000,
     list: async ({ search, cursor }) => {
       const page = await ui.read(address(search, cursor));
       return {
         items: page.items.map(itemOf),
         nextCursor: page.nextCursor,
-        recheckAfter: 60000,
         empty: "No artifacts here.",
       };
     },

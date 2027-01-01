@@ -194,6 +194,9 @@ time. If the selected record falls outside those pages, its exact resource
 must still confirm access. A failed recheck clears the unverified listing or
 preview. Exercise a filtered continuation, a saved link with a visible card,
 refusal of the exact read and loss of listing access.
+The minute interval also applies after a failed first read or recheck.
+Verify that the visible library can recover through a new first resource
+page with the current name filter. No previous preview reopens on recovery.
 
 A Media 3D result and a self-contained USDZ use the same library and thumbnail tools as
 other files. The Thumb server owns format selection. A source file committed
