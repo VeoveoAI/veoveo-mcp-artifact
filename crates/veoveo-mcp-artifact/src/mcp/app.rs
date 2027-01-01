@@ -25,7 +25,7 @@ const ADAPTER: &str = include_str!("../../assets/library.js");
 
 /// The App's document.
 pub fn document() -> std::io::Result<veoveo_hub_sdk::apps::AppHtml> {
-    veoveo_hub_sdk::apps::AppHtml::load(&veoveo_hub_ui::gallery_file(APP_TITLE, ADAPTER)?)
+    veoveo_hub_sdk::apps::AppHtml::new(veoveo_hub_ui::gallery(APP_TITLE, ADAPTER))
 }
 
 pub fn uri() -> AppUri {
@@ -50,6 +50,28 @@ pub(super) fn register(routes: RoutesBuilder<ArtifactMcp>) -> RoutesBuilder<Arti
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn concurrent_instances_serve_the_complete_gallery() {
+        let expected = veoveo_hub_ui::gallery(APP_TITLE, ADAPTER);
+        std::thread::scope(|scope| {
+            for _ in 0..8 {
+                scope.spawn(|| assert_eq!(document().unwrap().as_str(), expected));
+            }
+        });
+    }
+
+    #[test]
+    fn the_gallery_preserves_continuations_and_rechecks_saved_links() {
+        let page = document().unwrap();
+        assert!(ADAPTER.contains(r#"if (cursor != null) query.set("cursor", cursor)"#));
+        assert!(ADAPTER.contains("nextCursor: page.nextCursor"));
+        assert!(ADAPTER.contains("recheckAfter: 60000"));
+        assert!(
+            page.as_str()
+                .contains("const item = await config.location.resolve(args)")
+        );
+    }
 
     #[test]
     fn the_app_opens_files_only_through_the_hubs_page_and_calls_only_for_pictures() {

@@ -4,7 +4,7 @@ veoveoGallery((ui) => {
   const address = (search, cursor) => {
     const query = new URLSearchParams();
     if (search) query.set("name", search);
-    if (cursor) query.set("cursor", cursor);
+    if (cursor != null) query.set("cursor", cursor);
     const text = query.toString().replaceAll("+", "%20");
     return text ? `artifact://artifacts?${text}` : "artifact://artifacts";
   };
@@ -27,7 +27,12 @@ veoveoGallery((ui) => {
     refresh: true,
     list: async ({ search, cursor }) => {
       const page = await ui.read(address(search, cursor));
-      return { items: page.items.map(itemOf), next: page.nextCursor, empty: "No artifacts here." };
+      return {
+        items: page.items.map(itemOf),
+        nextCursor: page.nextCursor,
+        recheckAfter: 60000,
+        empty: "No artifacts here.",
+      };
     },
     thumbnail: (item, size) => ui.tool("thumbnail", { artifactId: item.key, size }, ui.PICTURE_TIMEOUT),
     thumbnails: async (items, size) => (await ui.tool("thumbnails", { artifactIds: items.map((item) => item.key), size }, ui.PICTURE_TIMEOUT)).thumbnails,

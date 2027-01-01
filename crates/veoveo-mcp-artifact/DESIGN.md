@@ -187,8 +187,15 @@ and next, and Open, which opens `/view/artifact/{artifact_id}/{name}` with `ui/o
 file does. A media run's outputs are artifacts of the person who ran it, so they are listed and open the same way.
 
 A library preview is addressable by artifact ID. Opening its link reads the
-artifact resource under the current grant, including on a fresh page. A Media
-3D result and a self-contained USDZ use the same library and thumbnail tools as
+artifact resource under the current grant, even when the card is already
+visible. The adapter passes each `nextCursor` unchanged to the shared gallery.
+While visible, the gallery rechecks its loaded pages after a minute of idle
+time. If the selected record falls outside those pages, its exact resource
+must still confirm access. A failed recheck clears the unverified listing or
+preview. Exercise a filtered continuation, a saved link with a visible card,
+refusal of the exact read and loss of listing access.
+
+A Media 3D result and a self-contained USDZ use the same library and thumbnail tools as
 other files. The Thumb server owns format selection. A source file committed
 to Lore has its own repository, revision and path and is browsed in Repo Files.
 
@@ -201,7 +208,9 @@ never change, answers with no call to any other server. Only the rest asks the T
 reads it with `create_download`'s signed GET and draws it in a confined process. So this server parses no file and
 keeps no picture, a person without access gets a refusal the library shows as no picture, and an installation with no
 Thumb server shows icons. The document is
-[veoveo-hub-ui](https://github.com/VeoveoAI/veoveo-hub-ui)'s gallery, assembled at startup with `assets/library.js`, which says what is Artifact's.
+[veoveo-hub-ui](https://github.com/VeoveoAI/veoveo-hub-ui)'s gallery. Each instance assembles
+it in memory with `assets/library.js` and gives the document directly to the SDK
+for validation. Concurrent startup must produce the same complete document.
 
 ### Share Route
 
